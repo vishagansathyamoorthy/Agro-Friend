@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Friend - Smart Crop Advisor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="relative min-h-screen bg-gradient-to-br from-emerald-50 via-amber-50 to-orange-50 overflow-hidden font-sans antialiased">
+  
+        <!-- Left Side Plant Frame -->
+        <div class="absolute left-0 bottom-0 top-0 w-48 bg-gradient-to-r from-emerald-400/10 via-green-300/10 to-transparent pointer-events-none hidden md:block flex items-center justify-center">
+            <div class="text-8xl opacity-40">🌿</div>
+        </div>
+
+        <!-- Right Side Plant Frame -->
+        <div class="absolute right-0 bottom-0 top-0 w-48 bg-gradient-to-l from-amber-400/10 via-yellow-300/10 to-transparent pointer-events-none hidden md:block flex items-center justify-center">
+            <div class="text-8xl opacity-40">🌾</div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="max-w-4xl mx-auto px-4 py-12 relative z-10">
+    
+            <!-- Header -->
+            <header class="text-center mb-10">
+                <div class="text-5xl mb-4">🌾</div>
+                <h1 class="text-5xl font-extrabold bg-gradient-to-r from-emerald-600 via-green-500 to-amber-500 bg-clip-text text-transparent mb-2">Agro Friend</h1>
+                <p class="text-lg text-amber-700 font-semibold">Input your field data to discover the most profitable crop</p>
+            </header>
+
+            <!-- Glassmorphic Form Card -->
+            <div class="bg-gradient-to-br from-white/90 via-emerald-50/50 to-amber-50/50 backdrop-blur-md rounded-3xl p-8 shadow-2xl border border-emerald-200/60 border-l border-t border-white/40">
+                <form id="cropForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+                    <!-- Geography Info -->
+                    <div class="space-y-2 bg-gradient-to-br from-blue-50/80 to-cyan-50/80 p-4 rounded-2xl border border-blue-200/50">
+                        <label class="block text-sm font-bold text-blue-900 flex items-center gap-2">📍 State & District (India)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="state" class="w-full rounded-xl border-2 border-blue-300 bg-white p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none hover:border-blue-400 transition" required>
+                                <option value="">Select State</option>
+                                <optgroup label="STATES">
+                                    <option value="andhra-pradesh">Andhra Pradesh</option>
+                                    <option value="arunachal-pradesh">Arunachal Pradesh</option>
+                                    <option value="assam">Assam</option>
+                                    <option value="bihar">Bihar</option>
+                                    <option value="chhattisgarh">Chhattisgarh</option>
+                                    <option value="goa">Goa</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="haryana">Haryana</option>
+                                    <option value="himachal-pradesh">Himachal Pradesh</option>
+                                    <option value="jharkhand">Jharkhand</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="kerala">Kerala</option>
+                                    <option value="madhya-pradesh">Madhya Pradesh</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="manipur">Manipur</option>
+                                    <option value="meghalaya">Meghalaya</option>
+                                    <option value="mizoram">Mizoram</option>
+                                    <option value="nagaland">Nagaland</option>
+                                    <option value="odisha">Odisha</option>
+                                    <option value="punjab">Punjab</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="sikkim">Sikkim</option>
+                                    <option value="tamil-nadu">Tamil Nadu</option>
+                                    <option value="telangana">Telangana</option>
+                                    <option value="tripura">Tripura</option>
+                                    <option value="uttar-pradesh">Uttar Pradesh</option>
+                                    <option value="uttarakhand">Uttarakhand</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                </optgroup>
+                                <optgroup label="UNION TERRITORIES">
+                                    <option value="andaman-nicobar">Andaman and Nicobar Islands</option>
+                                    <option value="chandigarh">Chandigarh</option>
+                                    <option value="dadra-nagar-haveli">Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option value="lakshadweep">Lakshadweep</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="puducherry">Puducherry</option>
+                                    <option value="ladakh">Ladakh</option>
+                                    <option value="jammu-kashmir">Jammu and Kashmir</option>
+                                </optgroup>
+                            </select>
+                            <input type="text" id="district" placeholder="District" class="w-full rounded-xl border-2 border-blue-300 bg-white p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none hover:border-blue-400 transition" required>
+                        </div>
+                    </div>
+
+                    <!-- Soil Metrics -->
+                    <div class="space-y-2 bg-gradient-to-br from-purple-50/80 to-pink-50/80 p-4 rounded-2xl border border-purple-200/50">
+                        <label class="block text-sm font-bold text-purple-900 flex items-center gap-2">🌍 Soil Type & pH</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="soilType" class="w-full rounded-xl border-2 border-purple-300 bg-white p-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none hover:border-purple-400 transition" required>
+                                <option value="">Select Soil</option>
+                                <option value="clay">Clay</option>
+                                <option value="loamy">Loamy</option>
+                                <option value="sandy">Sandy</option>
+                                <option value="silt">Silt</option>
+                                <option value="red">Red Soil</option>
+                                <option value="black">Black Soil</option>
+                            </select>
+                            <input type="number" id="soilPH" step="0.1" min="0" max="14" placeholder="pH (0-14)" class="w-full rounded-xl border-2 border-purple-300 bg-white p-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none hover:border-purple-400 transition" required>
+                        </div>
+                    </div>
+
+                    <!-- Environment & Size -->
+                    <div class="space-y-2 bg-gradient-to-br from-orange-50/80 to-yellow-50/80 p-4 rounded-2xl border border-orange-200/50">
+                        <label class="block text-sm font-bold text-orange-900 flex items-center gap-2">💧 Rainfall & Land Area</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="rainfall" placeholder="Rainfall (mm)" min="0" class="w-full rounded-xl border-2 border-orange-300 bg-white p-3 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none hover:border-orange-400 transition" required>
+                            <input type="number" id="area" placeholder="Area (Acres)" min="0" step="0.1" class="w-full rounded-xl border-2 border-orange-300 bg-white p-3 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none hover:border-orange-400 transition" required>
+                        </div>
+                    </div>
+
+                    <!-- Financial Budget -->
+                    <div class="space-y-2 bg-gradient-to-br from-green-50/80 to-emerald-50/80 p-4 rounded-2xl border border-green-200/50">
+                        <label class="block text-sm font-bold text-green-900 flex items-center gap-2">💰 Available Cultivation Budget</label>
+                        <input type="number" id="budget" placeholder="Amount in ₹ (INR)" min="0" class="w-full rounded-xl border-2 border-green-300 bg-white p-3 text-sm focus:ring-2 focus:ring-green-500 focus:outline-none hover:border-green-400 transition" required>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="md:col-span-2 pt-4">
+                        <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 hover:from-emerald-600 hover:via-green-600 hover:to-teal-600 text-white font-bold py-4 px-6 rounded-2xl transition duration-300 transform hover:scale-[1.02] shadow-lg shadow-emerald-500/40 hover:shadow-emerald-600/60">
+                            🚀 Analyze Field & Suggest Crops
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Results Section (Hidden by default) -->
+            <div id="resultsSection" class="hidden mt-8">
+                <div class="bg-gradient-to-br from-white/90 via-yellow-50/50 to-amber-50/50 backdrop-blur-md rounded-3xl p-8 shadow-2xl border border-amber-200/60 border-l border-t border-white/40">
+                    <h2 class="text-3xl font-bold bg-gradient-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent mb-6 flex items-center gap-2">✨ Recommended Crops</h2>
+                    <div id="recommendedCrops" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Results will be populated here -->
+                    </div>
+                    <button id="resetBtn" class="mt-6 w-full bg-gradient-to-r from-red-400 to-rose-500 hover:from-red-500 hover:to-rose-600 text-white font-bold py-3 px-6 rounded-2xl transition duration-300 shadow-lg shadow-red-400/40">
+                        🔄 Try Another Field
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Comprehensive Indian crop recommendation database
+        const cropDatabase = {
+            high_rainfall: {
+                neutral_acidic: [
+                    'Rice', 'Tea', 'Coffee', 'Coconut', 'Arecanut', 'Cardamom',
+                    'Ginger', 'Turmeric', 'Banana', 'Pineapple', 'Sugarcane',
+                    'Jute', 'Rubber', 'Pepper', 'Cinnamon'
+                ],
+                neutral_basic: [
+                    'Wheat', 'Corn (Maize)', 'Sugarcane', 'Cotton', 'Tobacco',
+                    'Soybean', 'Groundnut', 'Mustard', 'Tomato', 'Onion',
+                    'Cabbage', 'Cauliflower', 'Brinjal', 'Chilli', 'Potato'
+                ]
+            },
+            medium_rainfall: {
+                neutral_acidic: [
+                    'Potato', 'Soybean', 'Maize (Corn)', 'Ragi (Finger Millet)',
+                    'Ginger', 'Turmeric', 'Garlic', 'Onion', 'Tomato',
+                    'Cabbage', 'Carrot', 'Brinjal', 'Chilli', 'Lentil', 'Moong'
+                ],
+                neutral_basic: [
+                    'Cotton', 'Groundnut', 'Chickpea', 'Lentil (Masoor)',
+                    'Mustard', 'Sunflower', 'Sesame', 'Barley', 'Gram',
+                    'Arhar (Pigeon Pea)', 'Urad', 'Moong', 'Safflower'
+                ]
+            },
+            low_rainfall: {
+                neutral_acidic: [
+                    'Jowar (Sorghum)', 'Bajra (Pearl Millet)', 'Ragi (Finger Millet)',
+                    'Gram', 'Arhar (Pigeon Pea)', 'Moong', 'Sesame', 'Mustard'
+                ],
+                neutral_basic: [
+                    'Barley', 'Millets', 'Gram (Chickpea)', 'Lentil (Masoor)',
+                    'Moong', 'Urad', 'Mustard', 'Groundnut', 'Sesame', 'Safflower'
+                ]
+            }
+        };
+
+        document.getElementById('cropForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const state = document.getElementById('state').value;
+            const district = document.getElementById('district').value;
+            const soilType = document.getElementById('soilType').value;
+            const soilPH = parseFloat(document.getElementById('soilPH').value);
+            const rainfall = parseFloat(document.getElementById('rainfall').value);
+            const area = parseFloat(document.getElementById('area').value);
+            const budget = parseFloat(document.getElementById('budget').value);
+
+            // Determine rainfall category
+            let rainfallCategory = 'low_rainfall';
+            if (rainfall > 2000) rainfallCategory = 'high_rainfall';
+            else if (rainfall > 1000) rainfallCategory = 'medium_rainfall';
+
+            // Determine soil pH category
+            let phCategory = 'neutral_basic';
+            if (soilPH < 7) phCategory = 'neutral_acidic';
+
+            // Get recommended crops
+            const recommended = cropDatabase[rainfallCategory][phCategory];
+
+            // Display results
+            displayResults(recommended, state, district, soilType, soilPH, rainfall, area, budget);
+        });
+
+        function displayResults(crops, state, district, soilType, soilPH, rainfall, area, budget) {
+            const resultsDiv = document.getElementById('recommendedCrops');
+            resultsDiv.innerHTML = '';
+
+            const colorGradients = [
+                'from-green-100 to-emerald-100',
+                'from-yellow-100 to-amber-100',
+                'from-blue-100 to-cyan-100',
+                'from-purple-100 to-pink-100',
+                'from-red-100 to-orange-100',
+                'from-indigo-100 to-blue-100'
+            ];
+
+            const borderColors = [
+                'border-green-400',
+                'border-yellow-400',
+                'border-blue-400',
+                'border-purple-400',
+                'border-red-400',
+                'border-indigo-400'
+            ];
+
+            crops.forEach((crop, index) => {
+                const cropCard = document.createElement('div');
+                cropCard.className = `bg-gradient-to-br ${colorGradients[index % colorGradients.length]} border-2 ${borderColors[index % borderColors.length]} rounded-2xl p-6 shadow-lg hover:shadow-xl transition transform hover:scale-105`;
+                cropCard.innerHTML = `
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">🌾 ${crop}</h3>
+                    <p class="text-sm text-gray-700 mb-4 font-semibold">Perfect for your field conditions</p>
+                    <div class="space-y-2 text-xs text-gray-800 bg-white/60 p-3 rounded-lg">
+                        <p>📍 <strong>Location:</strong> ${state}, ${district}</p>
+                        <p>🌱 <strong>Soil:</strong> ${soilType} (pH: ${soilPH})</p>
+                        <p>💧 <strong>Rainfall:</strong> ${rainfall}mm</p>
+                        <p>📏 <strong>Area:</strong> ${area} acres</p>
+                        <p>💰 <strong>Est. Investment:</strong> ₹${(budget).toLocaleString('en-IN')}</p>
+                    </div>
+                `;
+                resultsDiv.appendChild(cropCard);
+            });
+
+            document.getElementById('cropForm').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('cropForm').reset();
+            document.getElementById('cropForm').classList.remove('hidden');
+            document.getElementById('resultsSection').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
